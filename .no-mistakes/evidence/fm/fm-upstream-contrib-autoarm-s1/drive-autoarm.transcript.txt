@@ -1,0 +1,142 @@
+=== scenario=handling-pending rev=6935592057c0fd4c6da70c7372345933c6121dbc host_mode=0 marker=pending:handling:gen-h1
+exit=0
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | stale: fixture-win actionable
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=17927 outcome=arming updated_at=1795794345 claude_session=sess-drive
+  | Fri Nov 27 15:45:44 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/handling-pending-6935592057c0fd4c6da70c7372345933c6121dbc/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=handling-announced rev=6935592057c0fd4c6da70c7372345933c6121dbc host_mode=0 marker=announced:handling:gen-h2
+exit=0
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | signal: fixture actionable
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=20211 outcome=arming updated_at=1795794347 claude_session=sess-drive
+  | Fri Nov 27 15:45:46 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/handling-announced-6935592057c0fd4c6da70c7372345933c6121dbc/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=markerless rev=6935592057c0fd4c6da70c7372345933c6121dbc host_mode=0 marker=NONE
+exit=0
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | check: inactive-outcome
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=21551 outcome=arming updated_at=1795794349 claude_session=sess-drive
+  | Fri Nov 27 15:45:48 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/markerless-6935592057c0fd4c6da70c7372345933c6121dbc/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=downtime-regression rev=6935592057c0fd4c6da70c7372345933c6121dbc host_mode=0 marker=pending:downtime:gen-d1
+exit=2
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | stale: fixture-win actionable
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=23957 outcome=rewake updated_at=1795794351 session_pid=11486 recovery_generation=gen-d1 claude_session=sess-drive
+  | Fri Nov 27 15:45:50 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/downtime-regression-6935592057c0fd4c6da70c7372345933c6121dbc/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=adversarial-unknown-token rev=6935592057c0fd4c6da70c7372345933c6121dbc host_mode=0 marker=acked:handling:gen-x
+exit=0
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | stale: fixture-win actionable
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=27827 outcome=arming updated_at=1795794352 claude_session=sess-drive
+  | Fri Nov 27 15:45:52 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/adversarial-unknown-token-6935592057c0fd4c6da70c7372345933c6121dbc/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=adversarial-hostmode-handling rev=6935592057c0fd4c6da70c7372345933c6121dbc host_mode=1 marker=pending:handling:gen-h3
+exit=2
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | supervision-host: cycle boundary - fixture
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+  | firstmate watcher auto-arm FAILED - the supervision host returned an actionable wake, but its rewake could not be committed.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=29838 outcome=failed updated_at=1795794355 claude_session=sess-drive
+  | Fri Nov 27 15:45:53 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/adversarial-hostmode-handling-6935592057c0fd4c6da70c7372345933c6121dbc/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=adversarial-hostmode-markerless rev=6935592057c0fd4c6da70c7372345933c6121dbc host_mode=1 marker=NONE
+exit=0
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | supervision-host: cycle boundary - fixture
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=31890 outcome=arming updated_at=1795794356 claude_session=sess-drive
+  | Fri Nov 27 15:45:55 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/adversarial-hostmode-markerless-6935592057c0fd4c6da70c7372345933c6121dbc/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=handling-pending rev=HEAD host_mode=0 marker=pending:handling:gen-h1
+exit=2
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | stale: fixture-win actionable
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=33180 outcome=rewake updated_at=1795794358 session_pid=11486 recovery_generation=gen-h1 claude_session=sess-drive
+  | Fri Nov 27 15:45:56 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/handling-pending-HEAD/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=handling-announced rev=HEAD host_mode=0 marker=announced:handling:gen-h2
+exit=2
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | signal: fixture actionable
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=35108 outcome=rewake updated_at=1795794360 session_pid=11486 recovery_generation=gen-h2 claude_session=sess-drive
+  | Fri Nov 27 15:45:58 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/handling-announced-HEAD/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=markerless rev=HEAD host_mode=0 marker=NONE
+exit=2
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | check: inactive-outcome
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=37730 outcome=rewake updated_at=1795794362 session_pid=11486 claude_session=sess-drive
+  | Fri Nov 27 15:46:00 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/markerless-HEAD/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=downtime-regression rev=HEAD host_mode=0 marker=pending:downtime:gen-d1
+exit=2
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | stale: fixture-win actionable
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=41507 outcome=rewake updated_at=1795794364 session_pid=11486 recovery_generation=gen-d1 claude_session=sess-drive
+  | Fri Nov 27 15:46:02 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/downtime-regression-HEAD/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=adversarial-unknown-token rev=HEAD host_mode=0 marker=acked:handling:gen-x
+exit=0
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | stale: fixture-win actionable
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=44851 outcome=arming updated_at=1795794365 claude_session=sess-drive
+  | Fri Nov 27 15:46:04 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/adversarial-unknown-token-HEAD/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=adversarial-hostmode-handling rev=HEAD host_mode=1 marker=pending:handling:gen-h3
+exit=2
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | supervision-host: cycle boundary - fixture
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+  | firstmate watcher auto-arm FAILED - the supervision host returned an actionable wake, but its rewake could not be committed.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=47907 outcome=failed updated_at=1795794367 claude_session=sess-drive
+  | Fri Nov 27 15:46:06 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/adversarial-hostmode-handling-HEAD/bin/fm-claude-stop-autoarm.sh
+
+=== scenario=adversarial-hostmode-markerless rev=HEAD host_mode=1 marker=NONE
+exit=2
+--- hook stderr/stdout (delivered to Claude on exit 2):
+  | firstmate watcher wake - one supervision event needs a handling turn now.
+  | supervision-host: cycle boundary - fixture
+  | Run bin/fm-wake-drain.sh first, handle the wake, then run its exact WAKE_ACK_REQUIRED --ack-through command. Until that post-handling acknowledgement, interruption leaves the wake durable for idempotent re-handling. This Stop hook owns watcher continuity: when the handling turn ends, the next needed cycle arms automatically - do NOT run bin/fm-watch-arm.sh after an ordinary wake.
+--- state/.claude-autoarm-epoch:
+  | epoch=1 owner_pid=50818 outcome=rewake updated_at=1795794369 session_pid=11486 claude_session=sess-drive
+  | Fri Nov 27 15:46:07 2026     bash /var/folders/52/xcqf00nn5kd1k_zk6377bs340000gn/T//fm-autoarm-drive.rbmgHx/adversarial-hostmode-markerless-HEAD/bin/fm-claude-stop-autoarm.sh
+
